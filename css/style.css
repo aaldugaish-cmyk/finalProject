@@ -1,0 +1,119 @@
+/* ----------------------
+   MOBILE FIRST (default)
+------------------------- */
+
+/* Smooth scrolling (will be disabled in reduced motion mode) */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3f3f3;
+  margin: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* MAIN PARAGRAPHS */
+p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+/* GRID FOR MOBILE — ONE COLUMN */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* FIGURES */
+figure {
+  background-color: white;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+}
+
+img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+figcaption {
+  text-align: center;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* -------------------------------------
+   TABLET — min-width: 772px
+-------------------------------------- */
+
+@media screen and (min-width: 772px) {
+  .grid {
+    grid-template-columns: 1fr 1fr; /* Two columns */
+  }
+
+  figure {
+    border-radius: 50%; /* circular shape */
+    overflow: hidden;
+  }
+
+  /* LAST IMAGE TAKES TWO COLUMNS */
+  figure:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* -------------------------------------
+   LARGE SCREENS — min-width: 992px
+-------------------------------------- */
+
+@media screen and (min-width: 992px) {
+  /* Remove circular shape */
+  figure {
+    border-radius: 0;
+  }
+
+  /* Every third figure takes two columns */
+  figure:nth-child(3n) {
+    grid-column: span 2;
+  }
+}
+
+/* -------------------------------------
+   REDUCED MOTION
+-------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; /* disable smooth scroll */
+  }
+}
+
+/* -------------------------------------
+   DARK MODE
+-------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #111;
+    color: #eee;
+  }
+
+  figure {
+    background-color: #222;
+    border: 2px solid black;
+  }
+
+  figcaption {
+    color: #f7e27d; /* yellow-ish color */
+  }
+}
